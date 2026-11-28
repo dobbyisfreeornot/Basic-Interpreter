@@ -21,8 +21,9 @@ int main() {
     try {
       // TODO: The main function.
       TokenStream tokens = lexer.tokenize(line);
-
-      if (!tokens.empty()){
+      if (tokens.empty()){
+        continue;
+      }
         switch (tokens.peek()->type){
         case TokenType::RUN:
           program.run();
@@ -41,9 +42,7 @@ int main() {
         default:
           break;
         }
-      }
       ParsedLine parsed = parser.parseLine(tokens, line);
-      auto lineNumber = parsed.getLine();
       Statement* stmt = parsed.getStatement();
       if (parsed.getLine().has_value()){
         int lineNumber = parsed.getLine().value();

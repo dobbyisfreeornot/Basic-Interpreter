@@ -25,15 +25,27 @@ const std::string& Statement::text() const noexcept { return source_; }
   }
 
   void InputStatement::execute(VarState& state, Program& program) const{
-    int x;
-    std::cin >> x;
-    state.setValue(name, x);
+    while (true) {
+      std::cout << ' ' << "?" << ' ' << std::flush;
+      std::string input;
+      if (!std::getline(std::cin, input)){
+        return;
+      }
+      std::istringstream iss(input);
+      int value;
+      char extra;
+      if (iss >> value && !(iss >> extra)){
+        state.setValue(name, value);
+        return;
+      }
+      std::cout << "INVALID NUMBER\n";
+    }
   }
  
 
   void PrintStatement::execute(VarState& state, Program& program) const{
     int value = exp->evaluate(state);
-    std::cout << value;
+    std::cout << value << '\n';
   }
 
   void IfStatement::execute(VarState& state, Program& program) const{
