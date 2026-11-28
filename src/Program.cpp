@@ -21,7 +21,6 @@
         if (stmt != nullptr){
             execute(stmt);
         }
-        programCounter_ = recorder_.nextLine(cur);
     }
     resetAfterRun();
   }
@@ -50,6 +49,6 @@
 
   void Program::resetAfterRun() noexcept{
     programEnd_ = false;
-    clear();
+    vars_.clear();
     programCounter_ = 0;
   }

@@ -7,11 +7,14 @@ Recorder::~Recorder(){
 }
 
   void Recorder::add(int line, Statement* stmt){
-    if (statements.find(line) != statements.end()){
-      statements[line] = stmt;
-      return;
+    auto it = statements.find(line);
+    if (it != statements.end()){
+      delete it->second;
+      it->second = stmt;
     }
-    statements.insert({line, stmt});
+    else{
+      statements.insert({line, stmt});
+    }
   }
   void Recorder::remove(int line){
     statements.erase(line);

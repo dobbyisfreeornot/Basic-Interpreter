@@ -21,23 +21,26 @@ int main() {
     try {
       // TODO: The main function.
       TokenStream tokens = lexer.tokenize(line);
-      switch (tokens.peek()->type){
+
+      if (!token.empty()){
+        switch (tokens.peek()->type){
         case TokenType::RUN:
           program.run();
-          break;
+          continue;
         case TokenType::LIST:
           program.list();
-          break;
+          continue;
         case TokenType::CLEAR:
           program.clear();
-          break;
+          continue;
         case TokenType::QUIT:
           return 0;
         case TokenType::HELP:
           std::cout << "pretend I've given help." << '\n';
-          break;
+          continue;
         default:
-          break;
+          continue;
+        }
       }
       ParsedLine parsed = parser.parseLine(tokens, line);
       auto lineNumber = parsed.getLine();
@@ -48,7 +51,7 @@ int main() {
           program.removeStmt(lineNumber);
         }
         else{
-          program.addStmt(lineNumber, stmt);
+          program.addStmt(lineNumber, parsed.fetchStatement());
         }
       }
       else{

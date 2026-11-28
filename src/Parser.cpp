@@ -124,7 +124,7 @@ Statement* Parser::parseInput(TokenStream& tokens,
 
   std::string varName = varToken->text;
   // TODO: create a corresponding stmt and return it.
-  return new InputStatement(varName, originLine);
+  return new InputStatement(originLine, varName);
 }
 
 Statement* Parser::parseGoto(TokenStream& tokens,
