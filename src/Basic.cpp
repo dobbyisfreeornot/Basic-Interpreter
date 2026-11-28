@@ -42,12 +42,13 @@ int main() {
       ParsedLine parsed = parser.parseLine(tokens, line);
       auto lineNumber = parsed.getLine();
       Statement* stmt = parsed.getStatement();
-      if (lineNumber.has_value()){
+      if (parsed.getLine().has_value()){
+        int lineNumber = parsed.getLine().value();
         if (stmt == nullptr){
-          program.removeStmt(std::optional<int> lineNumber);
+          program.removeStmt(lineNumber);
         }
         else{
-          program.addStmt(std::optional<int> lineNumber, stmt);
+          program.addStmt(lineNumber, stmt);
         }
       }
       else{

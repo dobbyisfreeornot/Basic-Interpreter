@@ -6,22 +6,22 @@
   }
 
   void Program::addStmt(int line, Statement* stmt){
-    recorder_.add(line, *stmt);
+    recorder_.add(line, stmt);
   }
   void Program::removeStmt(int line){
-    recorder_.remove(line)
+    recorder_.remove(line);
   }
   void Program::run(){
     programEnd_ = false;
-    programCounter = recorder_nextLine(0);
+    programCounter_ = recorder_.nextLine(0);
     while (programCounter_ != -1 && !programEnd_){
-        int cur = programCounter;
-        programCounter_ = recorder_.nextline(currentLine);
-        Statement* stmt = recorder_.get(cur);
+        int cur = programCounter_;
+        programCounter_ = recorder_.nextLine(cur);
+        const Statement* stmt = recorder_.get(cur);
         if (stmt != nullptr){
             execute(stmt);
         }
-        programCounter_ = recorder_.nextline(currentLine);
+        programCounter_ = recorder_.nextLine(cur);
     }
     resetAfterRun();
   }
@@ -30,10 +30,10 @@
   }
   void Program::clear(){
     recorder_.clear();
-    vars.clear();
+    vars_.clear();
   }
 
-  void Program::execute(Statement* stmt){
+  void Program::execute(const Statement* stmt){
     stmt->execute(vars_, *this);
   }
 
@@ -42,7 +42,7 @@
     return programCounter_;
   }
   void Program::changePC(int line){
-    programCounter = line;
+    programCounter_ = line;
   }
   void Program::programEnd(){
     programEnd_ = true;
@@ -51,5 +51,5 @@
   void Program::resetAfterRun() noexcept{
     programEnd_ = false;
     clear();
-    programCounter = 0;
+    programCounter_ = 0;
   }

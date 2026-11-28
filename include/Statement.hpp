@@ -25,13 +25,14 @@ class Statement {
 // LetStatement, etc.
 class GotoStatement:public Statement{
  public:
-  GotoStatement(int togo);
+  GotoStatement(std::string source_, int togo);
   void execute(VarState& state, Program& program) const override;
  private:
   int togo;
 } ;
 class LetStatement:public Statement{
  public:
+  LetStatement(std::string source_, std::string name, Expression* exp);
   void execute(VarState& state, Program& program) const override;
  private:
   std::string name;
@@ -39,18 +40,21 @@ class LetStatement:public Statement{
 } ;
 class InputStatement:public Statement{
  public:
+  InputStatement(std::string source_, std::string name);
   void execute(VarState& state, Program& program) const override;
  private:
   std::string name;
 } ;
 class PrintStatement:public Statement{
  public:
+  PrintStatement(std::string source_, Expression* exp);
   void execute(VarState& state, Program& program) const override;
  private:
   Expression* exp;
 } ;
 class IfStatement:public Statement{
  public:
+  IfStatement(std::string source_, Expression* expl, char op, Expression* expr, int togo);
   void execute(VarState& state, Program& program) const override;
  private:
   Expression* expl;
@@ -60,11 +64,13 @@ class IfStatement:public Statement{
 } ;
 class RemStatement:public Statement{
  public:
+  RemStatement(std::string source_, std::string info);
   void execute(VarState& state, Program& program) const override;
  private:
   std::string info;
 } ;
 class EndStatement:public Statement{
  public:
+  EndStatement(std::string source_);
   void execute(VarState& state, Program& program) const override;
 } ;

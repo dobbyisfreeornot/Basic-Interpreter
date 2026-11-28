@@ -1,5 +1,10 @@
 // TODO: Imply interfaces declared in the Recorder.hpp.
 #include "Recorder.hpp"
+#include <iostream>
+
+Recorder::~Recorder(){
+  clear();
+}
 
   void Recorder::add(int line, Statement* stmt){
     if (statements.find(line) != statements.end()){
@@ -11,18 +16,25 @@
   void Recorder::remove(int line){
     statements.erase(line);
   }
-  const Statement* Recorder::get(int line) const {
-    return statements[line];
+  const Statement* Recorder::get(int line) const noexcept{
+    auto it = statements.find(line);
+    if (it == statements.end()) {
+      return nullptr;
+    }
+    return it->second;
   }
-  bool Recorder::hasLine(int line) const {
+  bool Recorder::hasLine(int line) const noexcept{
     return (statements.find(line) != statements.end());
   }
-  void Recorder::clear() {
+  void Recorder::clear() noexcept{
+    for (auto it = statements.begin(); it != statements.end(); it++){
+      delete it->second;
+    }
     statements.clear();
   }
   void Recorder::printLines() const{
     for (auto it = statements.begin(); it != statements.end(); it++){
-        cout << it->second->source_ << '\n';
+        std::cout << it->second->text() << '\n';
     }
   }
   int Recorder::nextLine(int line) const noexcept{

@@ -59,10 +59,32 @@ const std::string& Statement::text() const noexcept { return source_; }
     return; 
   } 
 
-  void RemStatement::execute(VarState& state, Program& program){
+  void RemStatement::execute(VarState& state, Program& program) const {
     return;
   }
  
-  void EndStatement::execute(VarState& state, Program& program){
+  void EndStatement::execute(VarState& state, Program& program) const {
     program.programEnd();
   }
+
+  GotoStatement::GotoStatement(std::string source_, int togo) 
+  : Statement(std::move(source_)), togo(togo){};
+
+  LetStatement::LetStatement(std::string source_, std::string name, Expression* exp)
+  : Statement(std::move(source_)), name(std::move(name)), exp(exp) {}
+  
+  InputStatement::InputStatement(std::string source_, std::string name)
+  : Statement(std::move(source_)), name(std::move(name)) {}
+
+  PrintStatement::PrintStatement(std::string source_, Expression* exp)
+  : Statement(std::move(source_)), exp(exp) {}
+  
+  IfStatement::IfStatement(std::string source_, Expression* expl, char op, Expression* expr, int togo)
+  : Statement(std::move(source_)), expl(expl), op(op), expr(expr), togo(togo) {}
+  
+  RemStatement::RemStatement(std::string source_, std::string info)
+  : Statement(std::move(source_)), info(std::move(info)) {}
+ 
+  EndStatement::EndStatement(std::string source_)
+  : Statement(std::move(source_)) {}
+  
