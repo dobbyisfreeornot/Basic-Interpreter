@@ -17,7 +17,11 @@ Recorder::~Recorder(){
     }
   }
   void Recorder::remove(int line){
-    statements.erase(line);
+    auto it = statements.find(line);
+    if (it != statements.end()){
+      delete it->second;
+      statements.erase(it);
+    }
   }
   const Statement* Recorder::get(int line) const noexcept{
     auto it = statements.find(line);

@@ -88,3 +88,15 @@ const std::string& Statement::text() const noexcept { return source_; }
   EndStatement::EndStatement(std::string source_)
   : Statement(std::move(source_)) {}
   
+  LetStatement::~LetStatement(){
+    delete exp;
+  }
+
+  IfStatement::~IfStatement(){
+    delete expl;
+    delete expr;
+  }
+
+  PrintStatement::~PrintStatement(){
+    delete exp;
+  }

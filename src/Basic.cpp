@@ -22,7 +22,7 @@ int main() {
       // TODO: The main function.
       TokenStream tokens = lexer.tokenize(line);
 
-      if (!token.empty()){
+      if (!tokens.empty()){
         switch (tokens.peek()->type){
         case TokenType::RUN:
           program.run();
@@ -39,7 +39,7 @@ int main() {
           std::cout << "pretend I've given help." << '\n';
           continue;
         default:
-          continue;
+          break;
         }
       }
       ParsedLine parsed = parser.parseLine(tokens, line);

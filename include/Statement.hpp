@@ -32,6 +32,7 @@ class GotoStatement:public Statement{
 } ;
 class LetStatement:public Statement{
  public:
+  ~LetStatement();
   LetStatement(std::string source_, std::string name, Expression* exp);
   void execute(VarState& state, Program& program) const override;
  private:
@@ -47,6 +48,7 @@ class InputStatement:public Statement{
 } ;
 class PrintStatement:public Statement{
  public:
+  ~PrintStatement();
   PrintStatement(std::string source_, Expression* exp);
   void execute(VarState& state, Program& program) const override;
  private:
@@ -54,6 +56,7 @@ class PrintStatement:public Statement{
 } ;
 class IfStatement:public Statement{
  public:
+  ~IfStatement();
   IfStatement(std::string source_, Expression* expl, char op, Expression* expr, int togo);
   void execute(VarState& state, Program& program) const override;
  private:

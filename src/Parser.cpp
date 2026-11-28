@@ -46,7 +46,7 @@ ParsedLine Parser::parseLine(TokenStream& tokens,
 
   // 解析语句
   result.setStatement(parseStatement(tokens, originLine));
-
+ 
   return result;
 }
 
