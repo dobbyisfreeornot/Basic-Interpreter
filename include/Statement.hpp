@@ -25,29 +25,46 @@ class Statement {
 // LetStatement, etc.
 class GotoStatement:public Statement{
  public:
-  void execute(VarState& state, Program& program);
+  GotoStatement(int togo);
+  void execute(VarState& state, Program& program) const override;
+ private:
+  int togo;
 } ;
 class LetStatement:public Statement{
  public:
-  void execute(VarState& state, Program& program);
+  void execute(VarState& state, Program& program) const override;
+ private:
+  std::string name;
+  Expression* exp;
 } ;
 class InputStatement:public Statement{
  public:
-  void execute(VarState& state, Program& program);
+  void execute(VarState& state, Program& program) const override;
+ private:
+  std::string name;
 } ;
 class PrintStatement:public Statement{
  public:
-  void execute(VarState& state, Program& program);
+  void execute(VarState& state, Program& program) const override;
+ private:
+  Expression* exp;
 } ;
 class IfStatement:public Statement{
  public:
-  void execute(VarState& state, Program& program);
+  void execute(VarState& state, Program& program) const override;
+ private:
+  Expression* expl;
+  char op;
+  Expression* expr;
+  int togo;
 } ;
 class RemStatement:public Statement{
  public:
-  void execute(VarState& state, Program& program);
+  void execute(VarState& state, Program& program) const override;
+ private:
+  std::string info;
 } ;
 class EndStatement:public Statement{
  public:
-  void execute(VarState& state, Program& program);
+  void execute(VarState& state, Program& program) const override;
 } ;

@@ -42,6 +42,7 @@ public:
 
 private:
 	// TODO.
+	std::map<int, Statement*> statements;
 };
 ```
 
