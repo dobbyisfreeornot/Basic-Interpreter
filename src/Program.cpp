@@ -33,7 +33,12 @@
     recorder_.clear();
     vars_.clear();
   }
-
+  void Program::indent(){
+    vars_.enterScope();
+  }
+  void Program::dedent(){
+    vars_.exitScope();
+  }
   void Program::execute(const Statement* stmt){
     stmt->execute(vars_, *this);
   }

@@ -76,6 +76,10 @@ Statement* Parser::parseStatement(TokenStream& tokens,
       return parseRem(tokens, originLine);
     case TokenType::END:
       return parseEnd(tokens, originLine);
+    case TokenType::INDENT:
+      return parseINDENT(tokens, originLine);
+    case TokenType::DEDENT:
+      return parseDEDENT(tokens, originLine);
     default:
       throw BasicError("SYNTAX ERROR");
   }
@@ -208,6 +212,18 @@ Statement* Parser::parseEnd(TokenStream& tokens,
                             const std::string& originLine) const {
   // TODO: create a corresponding stmt and return it.
   return new EndStatement(originLine);
+}
+
+Statement* Parser::parseINDENT(TokenStream& tokens,
+                            const std::string& originLine) const {
+  // TODO: create a corresponding stmt and return it.
+  return new IndentStatement(originLine);
+}
+
+Statement* Parser::parseDEDENT(TokenStream& tokens,
+                            const std::string& originLine) const {
+  // TODO: create a corresponding stmt and return it.
+  return new DedentStatement(originLine);
 }
 
 Expression* Parser::parseExpression(TokenStream& tokens) const {

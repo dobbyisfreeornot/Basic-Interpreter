@@ -17,6 +17,8 @@ class Program {
   void run();
   void list() const;
   void clear();
+  void indent();
+  void dedent();
 
   void execute(const Statement* stmt);
 

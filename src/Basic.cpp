@@ -34,6 +34,12 @@ int main() {
         case TokenType::CLEAR:
           program.clear();
           continue;
+        case TokenType::INDENT:
+          program.indent();
+          continue;
+        case TokenType::DEDENT:
+          program.dedent();
+          continue;
         case TokenType::QUIT:
           return 0;
         case TokenType::HELP:

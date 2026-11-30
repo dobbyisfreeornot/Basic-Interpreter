@@ -42,6 +42,8 @@ class Parser {
   Statement* parseIf(TokenStream& tokens, const std::string& originLine) const;
   Statement* parseRem(TokenStream& tokens, const std::string& originLine) const;
   Statement* parseEnd(TokenStream& tokens, const std::string& originLine) const;
+  Statement* parseINDENT(TokenStream& tokens, const std::string& originLine) const;
+  Statement* parseDEDENT(TokenStream& tokens, const std::string& originLine) const;
 
   Expression* parseExpression(TokenStream& tokens) const;
   Expression* parseExpression(TokenStream& tokens, int precedence) const;

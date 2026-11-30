@@ -112,3 +112,16 @@ const std::string& Statement::text() const noexcept { return source_; }
   PrintStatement::~PrintStatement(){
     delete exp;
   }
+
+
+  IndentStatement::IndentStatement(std::string source_)
+  : Statement(std::move(source_)) {}
+  void IndentStatement::execute(VarState& state, Program& program) const {
+    state.enterScope();
+  }
+
+  DedentStatement::DedentStatement(std::string source_)
+    : Statement(std::move(source_)) {}
+  void DedentStatement::execute(VarState& state, Program& program) const {
+    state.exitScope();
+  }
